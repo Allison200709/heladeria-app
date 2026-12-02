@@ -1,1 +1,345 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Heladería | Personaliza tu helado</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #fffaf5;
+  color: #34251f;
+}
+
+header {
+  background: #5b3028;
+  color: white;
+  padding: 22px;
+  text-align: center;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 27px;
+}
+
+header p {
+  margin-bottom: 0;
+  color: #f5ded2;
+}
+
+main {
+  max-width: 850px;
+  margin: auto;
+  padding: 20px;
+}
+
+h2 {
+  color: #5b3028;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.product {
+  background: white;
+  border: 2px solid #eadbd2;
+  border-radius: 14px;
+  padding: 12px 5px;
+  text-align: center;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.product.selected {
+  border-color: #a65c43;
+  background: #fff0e8;
+}
+
+.product span {
+  display: block;
+  font-size: 38px;
+  margin-bottom: 8px;
+}
+
+.preview {
+  background: #f5e8df;
+  border-radius: 18px;
+  padding: 25px 10px;
+  text-align: center;
+  margin: 20px 0;
+}
+
+#dessert {
+  font-size: 90px;
+  min-height: 115px;
+}
+
+#previewText {
+  font-weight: bold;
+  color: #5b3028;
+}
+
+.option {
+  background: white;
+  padding: 15px;
+  border-radius: 14px;
+  margin: 12px 0;
+}
+
+select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #d8c4b9;
+  border-radius: 9px;
+  background: white;
+  font-size: 16px;
+  margin-top: 8px;
+}
+
+.toppings {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.toppings label {
+  background: #fffaf5;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+.total {
+  background: #5b3028;
+  color: white;
+  padding: 20px;
+  border-radius: 14px;
+  margin-top: 20px;
+}
+
+.total h2 {
+  color: white;
+}
+
+button {
+  width: 100%;
+  padding: 16px;
+  border: none;
+  border-radius: 10px;
+  background: #d47c55;
+  color: white;
+  font-size: 17px;
+  font-weight: bold;
+  margin-top: 15px;
+  cursor: pointer;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #806b60;
+  font-size: 13px;
+}
+
+@media(max-width: 480px) {
+  main {
+    padding: 14px;
+  }
+
+  .products {
+    gap: 6px;
+  }
+
+  .product {
+    font-size: 12px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🍦 HELADERÍA</h1>
+  <p>Tu antojo, tus ingredientes, tu creación.</p>
+</header>
+
+<main>
+
+  <h2>1. Elige tu postre</h2>
+
+  <div class="products">
+
+    <div class="product selected"
+      onclick="chooseProduct('Taco', 3, '🌮', this)">
+      <span>🌮</span>
+      Taco de helado
+    </div>
+
+    <div class="product"
+      onclick="chooseProduct('Alfajor', 2.50, '🍪', this)">
+      <span>🍪</span>
+      Alfajor de helado
+    </div>
+
+    <div class="product"
+      onclick="chooseProduct('Vasito', 2, '🥤', this)">
+      <span>🥤</span>
+      Vasito de helado
+    </div>
+
+  </div>
+
+  <div class="preview">
+    <div id="dessert">🌮</div>
+    <p id="previewText">Tu taco de helado personalizado</p>
+    <p id="ingredientsPreview">🍦 Vainilla</p>
+  </div>
+
+  <h2>2. Personaliza tu helado</h2>
+
+  <div class="option">
+    <strong>Elige el sabor</strong>
+
+    <select id="flavor" onchange="updatePreview()">
+      <option value="Vainilla">Vainilla</option>
+      <option value="Chocolate">Chocolate</option>
+    </select>
+  </div>
+
+  <div class="option">
+    <strong>Elige la cobertura</strong>
+
+    <select id="sauce" onchange="updatePreview()">
+      <option value="Sin cobertura">Sin cobertura</option>
+      <option value="Chocolate">Chocolate</option>
+      <option value="Fresa">Fresa</option>
+      <option value="Arequipe">Arequipe</option>
+    </select>
+  </div>
+
+  <div class="option">
+    <strong>Agrega tus toppings</strong>
+
+    <div class="toppings">
+      <label>
+        <input type="checkbox" value="Oreo" onchange="updatePreview()">
+        Oreo
+      </label>
+
+      <label>
+        <input type="checkbox" value="Chispas" onchange="updatePreview()">
+        Chispas
+      </label>
+
+      <label>
+        <input type="checkbox" value="Maní" onchange="updatePreview()">
+        Maní
+      </label>
+
+      <label>
+        <input type="checkbox" value="Galleta" onchange="updatePreview()">
+        Galleta
+      </label>
+    </div>
+  </div>
+
+  <div class="total">
+    <h2>Tu creación</h2>
+
+    <p id="summary">
+      Taco de helado - Vainilla
+    </p>
+
+    <h2 id="price">$3.00</h2>
+
+    <button onclick="addOrder()">
+      Agregar al pedido
+    </button>
+
+    <p id="confirmation"></p>
+  </div>
+
+</main>
+
+<footer>
+  Hecho con amor y mucho helado ❤️
+</footer>
+
+<script>
+
+let product = "Taco";
+let basePrice = 3;
+let emoji = "🌮";
+
+function chooseProduct(name, price, icon, element) {
+
+  product = name;
+  basePrice = price;
+  emoji = icon;
+
+  document.querySelectorAll(".product").forEach(item => {
+    item.classList.remove("selected");
+  });
+
+  element.classList.add("selected");
+
+  updatePreview();
+}
+
+function updatePreview() {
+
+  const flavor = document.getElementById("flavor").value;
+  const sauce = document.getElementById("sauce").value;
+
+  const toppings = Array.from(
+    document.querySelectorAll(".toppings input:checked")
+  ).map(item => item.value);
+
+  let extra = toppings.length * 0.30;
+  let price = basePrice + extra;
+
+  let toppingText = toppings.length
+    ? toppings.join(", ")
+    : "Sin toppings";
+
+  document.getElementById("dessert").textContent = emoji;
+
+  document.getElementById("previewText").textContent =
+    product + " de helado";
+
+  document.getElementById("ingredientsPreview").textContent =
+    "🍦 " + flavor + " | " + sauce + " | " + toppingText;
+
+  document.getElementById("summary").textContent =
+    product + " - " + flavor + " - " + sauce + " - " + toppingText;
+
+  document.getElementById("price").textContent =
+    "$" + price.toFixed(2);
+
+  document.getElementById("confirmation").textContent = "";
+}
+
+function addOrder() {
+
+  document.getElementById("confirmation").textContent =
+    "¡Tu creación está lista para agregar al carrito! ❤️";
+
+}
+
+updatePreview();
+
+</script>
+
+</body>
+</html>
